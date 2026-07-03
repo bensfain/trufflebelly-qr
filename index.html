@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redirecting to App Store...</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f9f9f9;
+            color: #333;
+            text-align: center;
+        }
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        a {
+            color: #3498db;
+            text-decoration: none;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="loader"></div>
+    <p>Membuka toko aplikasi untuk Truffle Belly...</p>
+    
+    <div id="fallback-links" style="display: none; margin-top: 20px;">
+        <p>Jika tidak teralihkan otomatis, silakan pilih:</p>
+        <a href="https://play.google.com/store/apps/details?id=com.client_truffle_belly.prod" target="_blank">Download di Google Play Store</a><br><br>
+        <a href="https://apps.apple.com/id/app/truffle-belly/id6754784923" target="_blank">Download di App Store</a>
+    </div>
+
+    <script>
+        function redirectApp() {
+            const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+            
+            const playStoreUrl = "https://play.google.com/store/apps/details?id=com.client_truffle_belly.prod";
+            const appStoreUrl = "https://apps.apple.com/id/app/truffle-belly/id6754784923";
+
+            // Deteksi iOS (iPhone, iPad, iPod)
+            if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
+                window.location.href = appStoreUrl;
+            } 
+            // Deteksi Android
+            else if (/android/i.test(userAgent)) {
+                window.location.href = playStoreUrl;
+            } 
+            // Jika diakses dari PC / Desktop, tampilkan pilihan manual setelah 1 detik
+            else {
+                document.querySelector('.loader').style.display = 'none';
+                document.getElementById('fallback-links').style.display = 'block';
+            }
+        }
+
+        // Jalankan fungsi redirect saat halaman dimuat
+        window.onload = redirectApp;
+    </script>
+
+</body>
+</html>
